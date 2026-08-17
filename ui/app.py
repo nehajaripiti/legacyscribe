@@ -174,7 +174,7 @@ if "🔍 Decode Document" in page:
 
         if uploaded_file:
             # Show the uploaded image
-            st.image(uploaded_file, caption="Uploaded Document", use_column_width=True)
+            st.image(uploaded_file, caption="Uploaded Document", width="stretch")
             
             # Document title input
             doc_title = st.text_input(
