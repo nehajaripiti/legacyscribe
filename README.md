@@ -1,564 +1,261 @@
-\# LegacyScribe — AI-Powered Historical Handwriting Decoder
+# LegacyScribe — AI-Powered Historical Handwriting Decoder
 
+**LegacyScribe** is an AI-powered application designed to decode historical handwritten documents, generate readable transcriptions, provide historical context, estimate confidence, and organize decoded documents for future reference.
 
+🔴 **Live Demo:** https://legacyscribe.streamlit.app
+💻 **Source Code:** https://github.com/nehajaripiti/legacyscribe
 
-\*\*LegacyScribe\*\* is an AI-powered application that helps decode historical handwritten documents, generate readable transcriptions, provide historical context, identify uncertainty, and archive documents for future reference.
+---
 
+## 📌 Overview
 
+Historical handwritten documents contain valuable information, but reading and interpreting them can be difficult because of:
 
-\### 🔗 Links
+* Unfamiliar handwriting styles
+* Faded or damaged documents
+* Historical language and terminology
+* Uncertain or ambiguous words
+* Lack of contextual information
 
+LegacyScribe addresses these challenges by combining document vision, historical reasoning, confidence analysis, and archival functionality into a single application.
 
+---
 
-\* \*\*Live Demo:\*\* https://legacyscribe.streamlit.app
+## ✨ Key Features
 
-\* \*\*Source Code:\*\* https://github.com/nehajaripiti/legacyscribe
+### 📝 Historical Document Decoding
 
+Upload an image of a historical handwritten document and generate an AI-assisted transcription and description.
 
+### 👁️ Vision Agent
 
-\---
+Analyzes the uploaded document image and extracts readable text and visual information.
 
+### 📚 Historian Agent
 
+Provides historical context and helps interpret the document based on the decoded content.
 
-\## 📌 Overview
+### 🎯 Confidence Analysis
 
+Identifies uncertainty in the generated interpretation and provides confidence-related information.
 
+### 🤖 Multi-Agent Orchestration
 
-Historical handwritten documents contain valuable information, but interpreting them can be challenging because of:
+An orchestrator coordinates the different AI agents and combines their outputs into a unified result.
 
+### 🗄️ Historical Archive
 
+Decoded documents can be stored and browsed for future reference.
 
-\* Difficult or unfamiliar handwriting
+### 🔎 Archive Search
 
-\* Faded or damaged documents
+Search previously archived historical documents through the application.
 
-\* Historical terminology and language
+### 🔐 Security
 
-\* Ambiguous or uncertain words
+The application keeps API credentials outside the source code and uses environment/secret-based configuration.
 
-\* Lack of immediate historical context
+---
 
+## 🧠 AI Agent Architecture
 
-
-LegacyScribe combines AI-based document vision, historical reasoning, confidence analysis, and archival functionality into one application.
-
-
-
-\---
-
-
-
-\## ✨ Features
-
-
-
-\### 📝 Historical Document Decoding
-
-
-
-Upload an image of a historical handwritten document and receive an AI-generated transcription and description.
-
-
-
-\### 👁️ Vision Agent
-
-
-
-Analyzes the uploaded document image and extracts information from the handwriting and document.
-
-
-
-\### 📚 Historian Agent
-
-
-
-Provides historical context and assists with interpreting the decoded content.
-
-
-
-\### 🎯 Confidence Agent
-
-
-
-Analyzes the generated result and helps identify uncertainty in the interpretation.
-
-
-
-\### 🤖 Multi-Agent Orchestration
-
-
-
-Coordinates the different AI agents and combines their outputs into a unified result.
-
-
-
-\### 🗄️ Historical Archive
-
-
-
-Stores decoded documents so they can be browsed later.
-
-
-
-\### 🔎 Archive Search
-
-
-
-Allows users to search previously archived historical documents.
-
-
-
-\### 🔐 Secure API Configuration
-
-
-
-API credentials are kept outside the public source code and configured through environment variables locally and Streamlit Secrets in deployment.
-
-
-
-\---
-
-
-
-\## 🧠 AI Agent Architecture
-
-
-
-```mermaid
-
-flowchart TD
-
-&#x20;   A\[Streamlit UI] --> B\[LegacyScribe Orchestrator]
-
-
-
-&#x20;   B --> C\[Vision Agent]
-
-&#x20;   B --> D\[Historian Agent]
-
-&#x20;   B --> E\[Confidence Agent]
-
-
-
-&#x20;   C --> F\[Combined AI Result]
-
-&#x20;   D --> F
-
-&#x20;   E --> F
-
-
-
-&#x20;   F --> G\[Historical Archive]
-
-&#x20;   G --> H\[Browse Archive]
-
-&#x20;   G --> I\[Search Archive]
-
-```
-
-
-
-\### Agent Responsibilities
-
-
-
-| Agent                | Responsibility                                               |
-
-| -------------------- | ------------------------------------------------------------ |
-
-| \*\*Vision Agent\*\*     | Analyzes historical document images and extracts information |
-
-| \*\*Historian Agent\*\*  | Provides historical context and interpretation               |
-
-| \*\*Confidence Agent\*\* | Identifies uncertainty and evaluates confidence              |
-
-| \*\*Orchestrator\*\*     | Coordinates the agents and combines their results            |
-
-
-
-\---
-
-
-
-\## 🛠️ Technologies
-
-
-
-\* \*\*Python\*\*
-
-\* \*\*Google Gemini API\*\*
-
-\* \*\*Google ADK\*\*
-
-\* \*\*Streamlit\*\*
-
-\* \*\*Model Context Protocol (MCP)\*\*
-
-\* \*\*SQLite\*\*
-
-\* \*\*Pillow\*\*
-
-\* \*\*Requests\*\*
-
-\* \*\*python-dotenv\*\*
-
-
-
-\---
-
-
-
-\## 📂 Project Structure
-
-
+LegacyScribe follows a multi-agent architecture:
 
 ```text
+                    ┌─────────────────────┐
+                    │    Streamlit UI     │
+                    └──────────┬──────────┘
+                               │
+                               ▼
+                    ┌─────────────────────┐
+                    │    Orchestrator     │
+                    └──────────┬──────────┘
+                               │
+              ┌────────────────┼────────────────┐
+              ▼                ▼                ▼
+       ┌─────────────┐  ┌─────────────┐  ┌───────────────┐
+       │ VisionAgent │  │ Historian   │  │ Confidence    │
+       │             │  │ Agent       │  │ Agent         │
+       └──────┬──────┘  └──────┬──────┘  └───────┬───────┘
+              │                │                 │
+              └────────────────┼─────────────────┘
+                               ▼
+                    ┌─────────────────────┐
+                    │ Combined AI Result  │
+                    └──────────┬──────────┘
+                               ▼
+                    ┌─────────────────────┐
+                    │ Historical Archive  │
+                    └─────────────────────┘
+```
 
+---
+
+## 🛠️ Technologies Used
+
+* **Python**
+* **Google Gemini API**
+* **Google ADK**
+* **Streamlit**
+* **Model Context Protocol (MCP)**
+* **SQLite / local archival storage**
+* **Pillow**
+* **Requests**
+* **python-dotenv**
+
+---
+
+## 📂 Project Structure
+
+```text
 legacyscribe/
-
 │
-
 ├── agents/
-
-│   ├── confidence\_agent.py
-
-│   ├── historian\_agent.py
-
+│   ├── confidence_agent.py
+│   ├── historian_agent.py
 │   ├── orchestrator.py
-
-│   └── vision\_agent.py
-
+│   └── vision_agent.py
 │
-
-├── mcp\_server/
-
+├── mcp_server/
 │   └── server.py
-
 │
-
 ├── ui/
-
 │   └── app.py
-
 │
-
 ├── security.py
-
 ├── requirements.txt
-
 ├── .gitignore
-
 └── README.md
-
 ```
 
+---
 
+## 🚀 Running Locally
 
-\---
-
-
-
-\## 🚀 Running Locally
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```bash
-
 git clone https://github.com/nehajaripiti/legacyscribe.git
-
 cd legacyscribe
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
+### 2. Create a virtual environment
 
 ```bash
-
 python -m venv venv
-
 ```
 
+### 3. Activate the environment
 
-
-\### 3. Activate the virtual environment
-
-
-
-\*\*Windows:\*\*
-
-
+**Windows:**
 
 ```powershell
-
-.\\venv\\Scripts\\activate
-
+.\venv\Scripts\activate
 ```
 
-
-
-\### 4. Install dependencies
-
-
+### 4. Install dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+### 5. Configure the Gemini API key
 
-
-\### 5. Configure the API key
-
-
-
-Create a `.env` file in the project root:
-
-
+Create a `.env` file:
 
 ```env
-
-GOOGLE\_API\_KEY=your\_api\_key\_here
-
+GOOGLE_API_KEY=your_api_key_here
 ```
 
+**Never commit `.env` or your API key to GitHub.**
 
-
-\*\*Never commit your `.env` file or API key to GitHub.\*\*
-
-
-
-\### 6. Run the application
-
-
+### 6. Run the application
 
 ```bash
-
 streamlit run ui/app.py
-
 ```
 
-
-
-The application will then be available at:
-
-
+The application will be available locally at:
 
 ```text
-
 http://localhost:8501
-
 ```
 
+---
 
+## 🌐 Deployment
 
-\---
+LegacyScribe is deployed using **Streamlit Community Cloud**.
 
-
-
-\## 🌐 Deployment
-
-
-
-LegacyScribe is deployed using \*\*Streamlit Community Cloud\*\*.
-
-
-
-\### Live Application
-
-
+**Live application:**
 
 https://legacyscribe.streamlit.app
 
+The Gemini API key is configured through Streamlit Secrets rather than being stored in the public repository.
 
+---
 
-The Gemini API key is configured using \*\*Streamlit Secrets\*\* rather than being stored in the public repository.
+## 🔒 Security
 
-
-
-\---
-
-
-
-\## 🔒 Security
-
-
-
-Sensitive credentials and local development files are excluded from the repository.
-
-
+Sensitive credentials are intentionally excluded from the repository.
 
 The project uses:
 
+* `.env` for local secret configuration
+* Streamlit Secrets for deployed applications
+* `.gitignore` to prevent sensitive/local files from being committed
+* Input validation and security checks
 
+API keys should never be exposed publicly.
 
-\* `.env` for local API configuration
+---
 
-\* Streamlit Secrets for deployment
+## ⚠️ Limitations
 
-\* `.gitignore` for sensitive and local files
+LegacyScribe uses AI-generated transcription and interpretation. Historical handwriting can be ambiguous, damaged, or difficult to read.
 
-\* Security-related validation in the application
+Therefore:
 
+> AI-generated transcriptions and historical interpretations should be reviewed by a qualified human when accuracy is critical.
 
+The application is intended as an AI-assisted research and exploration tool rather than a replacement for professional historical analysis.
 
-\*\*API keys should never be exposed publicly.\*\*
+---
 
+## 🔮 Future Enhancements
 
+Potential future improvements include:
 
-\---
+* Support for additional historical languages
+* Improved handwriting recognition
+* Human-in-the-loop transcription correction
+* User authentication
+* Cloud database integration
+* Advanced document metadata management
+* OCR comparison and validation
+* Export to PDF/CSV
+* Improved historical source verification
+* Automated testing and CI/CD
+* Containerized deployment with Docker
 
+---
 
+## 🎓 Project Purpose
 
-\## ⚠️ Limitations
+LegacyScribe was developed as an AI-agent based capstone project to explore the practical application of generative AI, multi-agent systems, document understanding, historical reasoning, and archival search.
 
+---
 
+## 👩‍💻 Author
 
-LegacyScribe uses AI-generated transcription and historical interpretation.
+**Neha Jaripiti**
 
+CSE (AI & ML) Student
 
+GitHub: https://github.com/nehajaripiti
 
-Historical documents may contain:
+---
 
-
-
-\* Difficult handwriting
-
-\* Missing or damaged text
-
-\* Unclear words
-
-\* Unusual spelling
-
-\* Historical terminology
-
-
-
-Therefore, AI-generated results should be \*\*reviewed by a human when high accuracy is required\*\*.
-
-
-
-LegacyScribe is intended as an AI-assisted research and exploration tool and does not replace professional historical analysis.
-
-
-
-\---
-
-
-
-\## 🔮 Future Enhancements
-
-
-
-Possible future improvements include:
-
-
-
-\* Support for additional historical languages
-
-\* Improved handwriting recognition
-
-\* Human-in-the-loop transcription correction
-
-\* User authentication
-
-\* Cloud database integration
-
-\* Advanced document metadata
-
-\* OCR comparison and validation
-
-\* PDF/CSV export
-
-\* Historical source verification
-
-\* Automated testing and CI/CD
-
-\* Docker-based deployment
-
-
-
-\---
-
-
-
-\## 🎓 Project Purpose
-
-
-
-LegacyScribe was developed as an AI-agent based capstone project to explore the practical application of:
-
-
-
-\* Generative AI
-
-\* Multi-agent systems
-
-\* Computer vision
-
-\* Document understanding
-
-\* Historical reasoning
-
-\* Archival search
-
-\* AI-assisted research
-
-
-
-The project demonstrates how multiple AI agents can work together to process and interpret complex historical documents.
-
-
-
-\---
-
-
-
-\## 👩‍💻 Author
-
-
-
-\*\*Neha Jaripiti\*\*
-
-
-
-CSE (AI \& ML) Student
-
-
-
-\* GitHub: https://github.com/nehajaripiti
-
-
-
-\---
-
-
-
-\## 📄 Disclaimer
-
-
-
-LegacyScribe provides AI-assisted results. Transcriptions and historical interpretations may contain errors and should be independently verified when used for academic, historical, or research purposes.
-
-
-
-\---
-
-
-
-\## 📜 License
-
-
+## 📄 License
 
 This project is intended for educational and portfolio purposes.
-
-
-
